@@ -1,25 +1,39 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>All Orders</h2>
-<div class="table-responsive">
-<table class="table table-striped align-middle">
-  <thead><tr><th>#</th><th>Customer</th><th>Type</th><th>Payment</th><th>Total</th><th>Status</th></tr></thead>
-  <tbody>
-  {% for o in orders %}
-  <tr>
-    <td>{{ o.id }}</td><td>{{ o.customer_name }}</td><td>{{ o.order_type }}</td><td>{{ o.payment_method }}</td>
-    <td>{{ '%.2f'|format(o.total_price) }}</td>
-    <td>
-      <form method="post" action="{{ url_for('admin.update_status', order_id=o.id) }}" class="d-flex gap-1">
-        <select class="form-select form-select-sm" name="status">
-          {% for s in statuses %}<option {{ 'selected' if s == o.status }}>{{ s }}</option>{% endfor %}
-        </select>
-        <button class="btn btn-sm btn-outline-primary">Update</button>
-      </form>
-    </td>
-  </tr>
-  {% else %}<tr><td colspan="6">No orders yet.</td></tr>{% endfor %}
-  </tbody>
-</table>
+<h2 class="mb-3">All Orders</h2>
+<div class="table-responsive shadow-sm bg-white rounded">
+  <table class="table table-striped align-middle mb-0">
+    <thead class="table-light">
+      <tr>
+        <th class="px-2 px-md-3">#</th>
+        <th class="px-2 px-md-3 text-nowrap">Customer</th>
+        <th class="px-2 px-md-3 text-nowrap">Type</th>
+        <th class="px-2 px-md-3 text-nowrap">Payment</th>
+        <th class="px-2 px-md-3 text-nowrap">Total</th>
+        <th class="px-2 px-md-3">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for o in orders %}
+      <tr>
+        <td class="px-2 px-md-3 text-nowrap">{{ o.id }}</td>
+        <td class="px-2 px-md-3 text-nowrap">{{ o.customer_name }}</td>
+        <td class="px-2 px-md-3 text-nowrap">{{ o.order_type }}</td>
+        <td class="px-2 px-md-3 text-nowrap">{{ o.payment_method }}</td>
+        <td class="px-2 px-md-3 text-nowrap">{{ '%.2f'|format(o.total_price) }}</td>
+        <td class="px-2 px-md-3">
+          <form method="post" action="{{ url_for('admin.update_status', order_id=o.id) }}" class="d-flex align-items-center gap-1" style="min-width:195px">
+            <select class="form-select form-select-sm" name="status">
+              {% for s in statuses %}<option {{ 'selected' if s == o.status }}>{{ s }}</option>{% endfor %}
+            </select>
+            <button class="btn btn-sm btn-outline-primary text-nowrap">Update</button>
+          </form>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="px-3 py-3 text-muted">No orders yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
 </div>
 {% endblock %}

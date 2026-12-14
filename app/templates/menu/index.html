@@ -1,39 +1,41 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>Menu</h2>
-<div class="mb-3">
+<h2 class="mb-3">Menu</h2>
+<div class="d-flex flex-wrap gap-2 mb-4">
   <a class="btn btn-sm {{ 'btn-danger' if not selected else 'btn-outline-danger' }}" href="{{ url_for('menu.index') }}">All</a>
   {% for c in categories %}
   <a class="btn btn-sm {{ 'btn-danger' if selected == c.id else 'btn-outline-danger' }}" href="{{ url_for('menu.index', category=c.id) }}">{{ c.name }}</a>
   {% endfor %}
 </div>
-<div class="row g-3">
+<div class="row g-3 g-md-4">
   {% for item in items %}
   <div class="col-12 col-sm-6 col-lg-4">
-    <div class="card h-100">
+    <div class="card h-100 shadow-sm">
       {% if item.image %}
-      <img src="{{ url_for('static', filename='uploads/' ~ item.image) }}" class="card-img-top" alt="{{ item.name }}" style="height:180px;object-fit:cover">
+      <img src="{{ url_for('static', filename='uploads/' ~ item.image) }}" class="card-img-top w-100" alt="{{ item.name }}" style="height:180px;object-fit:cover">
       {% else %}
       <div class="d-flex align-items-center justify-content-center bg-secondary-subtle text-secondary fw-bold" style="height:180px;font-size:3rem">{{ item.name[0]|upper }}</div>
       {% endif %}
       <div class="card-body d-flex flex-column">
         <h5 class="card-title">{{ item.name }}</h5>
-        <p class="card-text text-muted">{{ item.description }}</p>
-        <div class="mt-auto d-flex justify-content-between align-items-center">
-          <strong>{{ '%.2f'|format(item.price) }} EGP</strong>
+        <p class="card-text text-muted small">{{ item.description }}</p>
+        <div class="mt-auto pt-2 d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <strong class="fs-6">{{ '%.2f'|format(item.price) }} EGP</strong>
           {% if current_user() %}
-          <form method="post" action="{{ url_for('cart.add_to_cart', item_id=item.id) }}">
-            <button class="btn btn-sm btn-danger">Add to cart</button>
+          <form method="post" action="{{ url_for('cart.add_to_cart', item_id=item.id) }}" class="m-0">
+            <button class="btn btn-sm btn-danger text-nowrap">Add to cart</button>
           </form>
           {% else %}
-          <a class="btn btn-sm btn-outline-danger" href="{{ url_for('auth.login') }}">Log in to order</a>
+          <a class="btn btn-sm btn-outline-danger text-nowrap" href="{{ url_for('auth.login') }}">Log in to order</a>
           {% endif %}
         </div>
       </div>
     </div>
   </div>
   {% else %}
-  <p>No items in this category.</p>
+  <div class="col-12">
+    <p class="text-muted">No items in this category.</p>
+  </div>
   {% endfor %}
 </div>
 {% endblock %}

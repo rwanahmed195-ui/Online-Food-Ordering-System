@@ -1,37 +1,58 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>Checkout</h2>
-<div class="row g-4">
-  <div class="col-lg-7">
-    <form method="post">
-      <div class="mb-3"><label class="form-label">Name</label>
-        <input class="form-control" name="name" value="{{ user.name }}" required></div>
-      <div class="mb-3"><label class="form-label">Order type</label>
-        <select class="form-select" name="order_type" required>
-          {% for t in order_types %}<option>{{ t }}</option>{% endfor %}
-        </select></div>
-      <div class="mb-3"><label class="form-label">Delivery address (required for Delivery)</label>
-        <input class="form-control" name="address" value="{{ user.address }}"></div>
-      <div class="mb-3"><label class="form-label">Phone</label>
-        <input class="form-control" name="phone" value="{{ user.phone }}" required></div>
-      <div class="mb-3"><label class="form-label">Payment method</label>
-        <select class="form-select" name="payment_method" required>
-          {% for p in payment_methods %}<option>{{ p }}</option>{% endfor %}
-        </select></div>
-      <button class="btn btn-danger w-100">Confirm order</button>
-    </form>
+<h2 class="mb-3">Checkout</h2>
+<div class="row g-3 g-lg-4">
+  <div class="col-12 col-lg-7 order-2 order-lg-1">
+    <div class="card shadow-sm">
+      <div class="card-body p-3 p-md-4">
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input class="form-control" name="name" value="{{ user.name }}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Order type</label>
+            <select class="form-select" name="order_type" required>
+              {% for t in order_types %}<option>{{ t }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Delivery address (required for Delivery)</label>
+            <input class="form-control" name="address" value="{{ user.address }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Phone</label>
+            <input class="form-control" name="phone" value="{{ user.phone }}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Payment method</label>
+            <select class="form-select" name="payment_method" required>
+              {% for p in payment_methods %}<option>{{ p }}</option>{% endfor %}
+            </select>
+          </div>
+          <button class="btn btn-danger w-100 py-2">Confirm order</button>
+        </form>
+      </div>
+    </div>
   </div>
-  <div class="col-lg-5">
-    <div class="card"><div class="card-body">
-      <h5>Order summary</h5>
-      <ul class="list-group list-group-flush">
-        {% for line in items %}
-        <li class="list-group-item d-flex justify-content-between">
-          <span>{{ line.menu_item.name }} × {{ line.quantity }}</span><span>{{ '%.2f'|format(line.subtotal) }}</span>
-        </li>{% endfor %}
-        <li class="list-group-item d-flex justify-content-between"><strong>Total</strong><strong>{{ '%.2f'|format(total) }} EGP</strong></li>
-      </ul>
-    </div></div>
+  <div class="col-12 col-lg-5 order-1 order-lg-2">
+    <div class="card shadow-sm">
+      <div class="card-body p-3 p-md-4">
+        <h5 class="mb-3">Order summary</h5>
+        <ul class="list-group list-group-flush">
+          {% for line in items %}
+          <li class="list-group-item px-0 d-flex justify-content-between align-items-center gap-2">
+            <span>{{ line.menu_item.name }} × {{ line.quantity }}</span>
+            <span class="text-nowrap">{{ '%.2f'|format(line.subtotal) }} EGP</span>
+          </li>
+          {% endfor %}
+          <li class="list-group-item px-0 d-flex justify-content-between align-items-center gap-2">
+            <strong>Total</strong>
+            <strong class="text-nowrap">{{ '%.2f'|format(total) }} EGP</strong>
+          </li>
+        </ul>
+      </div>
+    </div>
   </div>
 </div>
 {% endblock %}
