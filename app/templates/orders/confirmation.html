@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center py-4">
+  <h2 class="text-success">✔ Order received!</h2>
+  <p class="lead">Your order <strong>#{{ order.id }}</strong> was placed. Status: <span class="badge bg-warning text-dark">{{ order.status }}</span></p>
+  <p>{{ order.order_type }} · {{ order.payment_method }} · Total <strong>{{ '%.2f'|format(order.total_price) }} EGP</strong></p>
+  <a class="btn btn-danger" href="{{ url_for('orders.my_orders') }}">Track my orders</a>
+</div>
+{% endblock %}

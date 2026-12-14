@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Checkout</h2>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <form method="post">
+      <div class="mb-3"><label class="form-label">Name</label>
+        <input class="form-control" name="name" value="{{ user.name }}" required></div>
+      <div class="mb-3"><label class="form-label">Order type</label>
+        <select class="form-select" name="order_type" required>
+          {% for t in order_types %}<option>{{ t }}</option>{% endfor %}
+        </select></div>
+      <div class="mb-3"><label class="form-label">Delivery address (required for Delivery)</label>
+        <input class="form-control" name="address" value="{{ user.address }}"></div>
+      <div class="mb-3"><label class="form-label">Phone</label>
+        <input class="form-control" name="phone" value="{{ user.phone }}" required></div>
+      <div class="mb-3"><label class="form-label">Payment method</label>
+        <select class="form-select" name="payment_method" required>
+          {% for p in payment_methods %}<option>{{ p }}</option>{% endfor %}
+        </select></div>
+      <button class="btn btn-danger w-100">Confirm order</button>
+    </form>
+  </div>
+  <div class="col-lg-5">
+    <div class="card"><div class="card-body">
+      <h5>Order summary</h5>
+      <ul class="list-group list-group-flush">
+        {% for line in items %}
+        <li class="list-group-item d-flex justify-content-between">
+          <span>{{ line.menu_item.name }} × {{ line.quantity }}</span><span>{{ '%.2f'|format(line.subtotal) }}</span>
+        </li>{% endfor %}
+        <li class="list-group-item d-flex justify-content-between"><strong>Total</strong><strong>{{ '%.2f'|format(total) }} EGP</strong></li>
+      </ul>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

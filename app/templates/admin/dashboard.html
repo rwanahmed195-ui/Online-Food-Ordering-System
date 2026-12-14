@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<div class="list-group">
+  <a class="list-group-item" href="{{ url_for('menu.admin_list') }}">Manage menu</a>
+  <a class="list-group-item" href="{{ url_for('admin.orders') }}">All orders</a>
+  <a class="list-group-item" href="{{ url_for('admin.users') }}">Registered users</a>
+</div>
+{% endblock %}

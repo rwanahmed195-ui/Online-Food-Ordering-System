@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Registered Users</h2>
+<div class="table-responsive">
+<table class="table table-striped">
+  <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Role</th></tr></thead>
+  <tbody>{% for u in users %}<tr><td>{{ u.id }}</td><td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ u.phone }}</td><td>{{ u.role }}</td></tr>{% endfor %}</tbody>
+</table>
+</div>
+{% endblock %}

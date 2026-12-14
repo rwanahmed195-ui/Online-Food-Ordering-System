@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-6 col-lg-5">
+  <h2>Register</h2>
+  <form method="post">
+    <div class="mb-3"><label class="form-label">Name</label><input class="form-control" name="name" required></div>
+    <div class="mb-3"><label class="form-label">Email</label><input class="form-control" type="email" name="email" required></div>
+    <div class="mb-3"><label class="form-label">Password</label><input class="form-control" type="password" name="password" minlength="6" required></div>
+    <div class="mb-3"><label class="form-label">Phone</label><input class="form-control" name="phone" required></div>
+    <div class="mb-3"><label class="form-label">Address</label><input class="form-control" name="address" required></div>
+    <button class="btn btn-danger w-100">Create account</button>
+  </form>
+</div></div>
+{% endblock %}

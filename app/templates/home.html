@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center py-5">
+  <h1>Hungry? Order online.</h1>
+  <p class="lead">Browse the menu, fill your cart and we bring the food to you.</p>
+  <a class="btn btn-danger btn-lg" href="{{ url_for('menu.index') }}">See the menu</a>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center py-5">
+  <h1>Access denied</h1>
+  <p class="lead">You do not have permission to open this page (403).</p>
+  <a class="btn btn-danger" href="{{ url_for('menu.index') }}">Back to the menu</a>
+</div>
+{% endblock %}

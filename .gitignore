@@ -1,0 +1,6 @@
+__pycache__/
+instance/
+*.db
+tests/_uploads/
+app/static/uploads/*
+!app/static/uploads/.gitkeep
